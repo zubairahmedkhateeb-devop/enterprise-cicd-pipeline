@@ -1,0 +1,29 @@
+# =========================================================================
+# Docker Compose configuration for LOCAL DEVELOPMENT.
+# Mounts source code as a volume and runs nodemon for hot-reload, so code
+# changes on the host are reflected instantly inside the container.
+#
+# Usage:
+#   docker compose -f docker-compose.dev.yml up --build
+# =========================================================================
+
+services:
+  api-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: build # stop at the "build" stage - it still has devDependencies
+    image: enterprise-cicd-pipeline:dev
+    container_name: enterprise-cicd-api-dev
+    command: npx nodemon src/server.js
+    ports:
+      - '3000:3000'
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - LOG_LEVEL=debug
+      - CORS_ORIGIN=*
+    volumes:
+      - ./src:/usr/src/app/src
+      - ./tests:/usr/src/app/tests
+      - /usr/src/app/node_modules # keep container's node_modules, don't overwrite from host

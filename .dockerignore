@@ -1,0 +1,15 @@
+# Keep the Docker build context small and avoid leaking local files into the image
+node_modules
+npm-debug.log
+coverage
+.git
+.gitignore
+.github
+.env
+.env.local
+*.md
+docs
+tests
+.eslintrc.json
+.prettierrc
+.editorconfig
